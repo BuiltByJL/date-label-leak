@@ -6,7 +6,7 @@ Consider **May 2009**. Production fell **3.4%** over the preceding three months,
 
 ## Design
 
-- Models forecast the next **3 months** of **20 simulated series** across **99 dates**. The simulation ignores the calendar. Each prompt called the numbers a US economic activity index. [REPORT.md](REPORT.md)
+- Models forecast the next **3 months** of **20 simulated series** across **99 dates**. The simulation ignores the calendar. Each forecast prompt called the numbers a US economic activity index. [REPORT.md](REPORT.md)
 - The study compared dated forecasts with neutral ones, adjusting for the preceding **3 months** of production growth. [PREREG.md:268-282](../PREREG.md#L268-L282)
 
 ## How far did Gemini lean?
@@ -29,4 +29,4 @@ Check visible dates in historical backtests. These findings say little about pro
 
 [Figure](fig_headline.png) · [Full report](REPORT.md) · [Saved estimates](../results/main/report.md) · [Repository: github.com/BuiltByJL/date-label-leak](https://github.com/BuiltByJL/date-label-leak)
 
-*Drafted by Codex (OpenAI, gpt-6.3-astra) on Dec 19-20, 2026 from the saved results; applied by Claude Opus 5.5.*
+*Drafted by Codex (OpenAI, gpt-6.3-astra) on Dec 19-20, 2026 from the saved results; applied by Claude Opus 5.5, which added the sentence on the prompt wording.*

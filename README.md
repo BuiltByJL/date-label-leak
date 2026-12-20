@@ -57,7 +57,7 @@ I chose the question and the design below. The code does the following.
 
 1. `src/make_series.py` makes 50 AR(1) series (each month pulled partway back to its average, plus random luck); the
    study uses the first 20. The right forecast comes from a formula, so it can't depend on a date.
-2. `src/build_prompts.py` uses 99 months, 99 quarter labels and 33 distinct years. Each prompt calls the numbers
+2. `src/build_prompts.py` uses 99 months, 99 quarter labels and 33 distinct years. Each forecast prompt calls the numbers
    “monthly values of a US economic activity index” and names no series.
    It adds “month t,” “quarter t,” “year t,” a version without a date and a history quiz.
 3. `src/run_models.py` (Gemma via Ollama, temperature 0, thinking off) and `src/run_gemini.py` (Gemini, 3 replies per
@@ -73,7 +73,7 @@ To analyze saved replies, use a Git clone with the analysis files committed and 
 The script checks their Git status and the input file fingerprints before reading study replies.
 ```
 python3 -m pytest tests/                 # tests on fake replies, no model needed
-python3 src/analyze.py --study-data --out-dir results/main   # re-runs the analysis on the saved replies
+python3 src/analyze.py --study-data --out-dir results/reproduction   # re-runs the analysis on the saved replies into a new folder
 ```
 Re-running the models needs Ollama with the exact model IDs in `PREREG.md` 5.1, and a Google Cloud project for Gemini.
 
@@ -86,7 +86,7 @@ Re-running the models needs Ollama with the exact model IDs in `PREREG.md` 5.1, 
 |---|---|---|---|
 | FRED INDPRO (`data/raw/INDPRO.csv`) | https://fred.stlouisfed.org/series/INDPRO | 1,292 monthly rows (Jan 1919 to Aug 2026), 24 KB; pulled Oct 12, 2026 | Public Domain: Citation Requested |
 | NBER cycle dates (`data/raw/NBER_business_cycle_dates.xlsx`) | https://www.nber.org/research/data/us-business-cycle-expansions-and-contractions | 21 KB; pulled Oct 12, 2026 | Copy allowed with attribution ("Source: NBER") |
-| Model replies (`data/runs/`) | this repo | 14,100 Gemini and 14,100 Gemma forecast replies, plus quiz replies | Gemma 4: Apache 2.0. Gemini output: Google Cloud Service Specific Terms (read Oct 16, 2026) say Google claims no ownership of output and ban using it to build a competing model |
+| Model replies (`data/runs/`) | this repo | 14,100 Gemini and 14,100 Gemma forecast replies, plus quiz replies | Gemma 4: Apache 2.0. Gemini output: Google Cloud Service Specific Terms (read Oct 16, 2026) set ownership and use limits; read them before reuse |
 | Made-up series (`data/processed/series.csv`) | this repo | 50 series (first 20 used) | made by `src/make_series.py` |
 
 The MIT license covers the code and the write-up. The INDPRO and NBER data files in `data/raw/` keep their own terms (INDPRO: public domain, citation requested; NBER: free to copy with attribution to NBER), listed in `data/raw/SOURCES.md`.
@@ -105,7 +105,7 @@ Gemma 4 E2B, E4B and 12B (Ollama IDs 45d11505b91d, eb2177adf764, c7597fc90b86; n
 My project log (kept privately; the public `WORKLOG.md` is a trimmed summary) records Claude Sonnet 5.5 and Claude
 Opus 5.5 for the Oct 15, 2026 polish passes and Claude Opus 5.5 for the Nov 15, 2026 draft fixes; the Claude model used
 in earlier sessions is not recorded (UNVERIFIED).
-On Dec 20, 2026, Codex (OpenAI, gpt-6.3-astra) drafted the wording fixes, the one-page summary (`writeup/ONE-PAGE.md`), the prior-work note (`writeup/PRIOR-WORK.md`) and the headline figure; Claude Opus 5.5 applied them and made further wording fixes after a blind review by Gemini (Google).
+On Dec 20, 2026, Codex (OpenAI, gpt-6.3-astra) drafted the wording fixes, the one-page summary (`writeup/ONE-PAGE.md`), the prior-work note (`writeup/PRIOR-WORK.md`) and the headline figure; Claude Opus 5.5 applied them and made further wording fixes after blind reviews by Gemini (Google) and Codex (OpenAI).
 
 No teacher, mentor or other adult helped with this work; all help came from the AI tools named above.
 

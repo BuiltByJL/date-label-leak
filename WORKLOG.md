@@ -54,3 +54,10 @@ did, and pilot data is not study data.
   other way); and a prior-work paragraph that no longer claims to be first.
 - One final writing pass on the report and README (wording only; numbers, claims and labels unchanged). Jayden approved
   the final text. Not done: Google's terms on republishing the raw Gemini replies (UNVERIFIED).
+
+## 2026-12-20: correction
+- The 2026-10-13 entry above says the Gemma models "show no leak, but they do not know the history either." The saved
+  results support less: the three Gemma month estimates were near zero and their quiz scores were compatible with
+  chance; neither result establishes what the models knew. The README and report were corrected on Dec 20, 2026
+  (wording fixes drafted by Codex and Claude after blind reviews by Codex and Gemini; no number in `results/` changed,
+  nothing re-run). The original entry is kept as written.

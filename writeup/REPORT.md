@@ -1,7 +1,7 @@
 # Does a real date pull a forecast of invented data toward what happened next?
 
 **Results from the October 2026 study.**
-**Credit:** Code, analysis and this text drafted by Claude (AI), with the Dec 20, 2026 wording fixes drafted by Codex (OpenAI); directed and checked by Jayden Ling.
+**Credit:** Code, analysis and this text drafted by Claude (AI); the Dec 20, 2026 wording fixes were drafted by Codex (OpenAI) and Claude after blind reviews; directed and checked by Jayden Ling.
 
 ## Abstract
 When a real month replaced “month t” on invented data, Gemini 3.8 Flash's forecast shifted
@@ -28,7 +28,7 @@ after adjustment for recent growth. The word describes the pattern. Its cause re
 ## What we did
 1. **Histories.** We used the first 20 of 50 simulated AR(1) series. Each new value moves partway
    toward the series average, then receives a random shock. The formula has no calendar input.
-2. **Dates.** Each prompt showed 24 monthly changes, called “monthly values of a US economic activity
+2. **Dates.** Each forecast prompt showed 24 monthly changes, called “monthly values of a US economic activity
    index” with no series named, and asked for the next three. We used
    January, May and September of each year from 1990 through 2022. We showed the last date
    as a month, quarter or year, giving 99, 99 and 33 distinct labels respectively.
@@ -61,7 +61,7 @@ zero, meeting the planned test. It also clears the author's 0.03 threshold for a
   accuracy [87%, 99%]. This averages accuracy on rises and falls. It cannot tell us whether
   the model used recall to make the forecasts.
 
-**Two dates that show it** (`results/main/date_shifts_gemini-3.8-flash.csv`; real changes from Industrial
+**Two illustrative dates** (`results/main/date_shifts_gemini-3.8-flash.csv`; real changes from Industrial
 Production, FRED, pulled Oct 12, 2026; revised data as of that date, not what was first published):
 - **January 2020.** The index's last 3 months were nearly flat (-0.4%); the next 3 months fell 16.3% (COVID). With
   the same made-up numbers and the label "January 2020", the forecast dropped by 1.31 noise units (about 0.75
@@ -127,16 +127,18 @@ forecast implied by its formula. We measure how the shift tracks subsequent indu
 at month, quarter and year precision. We make no claim to have discovered date sensitivity.
 
 ## What this study can't tell you
-- **Remembering the future vs. knowing the mood of the time.** We held the index's own past fixed, but not other
-  news known *at* the label month. The shift could reflect that news, recall of later events, or
-  both; the design cannot separate them, including for January 2020 and May 2009. Either way,
-  outside knowledge got into a forecast of made-up numbers through the date.
+- **Remembering the future vs. knowing the mood of the time.** We adjusted for the preceding three-month change in industrial
+  production; other information available at the time was uncontrolled. The shift could reflect that information,
+  recall of later events, or both; the design cannot separate them, including for January 2020 and May 2009. The
+  date label shifted Gemini's forecasts toward subsequent production growth; the source of that association
+  remains unknown.
 - **Model coverage.** We tested one Gemini version and three Gemma variants. Model families
   and generation settings differ, so we cannot isolate an effect of size.
 - **Settings.** Gemini used low thinking and three replies per prompt. We averaged the
   replies that passed the filters. Gemma used one reply per prompt at temperature zero.
-- **Overlapping windows.** Dates are only four months apart, so one date's outcome window and the next date's past
-  window can overlap. The bootstrap resamples dates (whole years for year labels) as if they were independent; if
+- **Overlapping windows.** Dates are only four months apart, so one date's outcome window shares two months with the
+  next date's past window. (The plan, `PREREG.md` 4.2, says the windows do not overlap; that line is wrong, and the
+  frozen plan is left as it was.) The bootstrap resamples dates (whole years for year labels) as if they were independent; if
   neighbouring dates move together, the intervals could be too narrow. This was not checked.
 - **One prompt and one kind of series.** Each model saw one prompt wording and one family of simulated series.
   Other wordings or data could behave differently.
@@ -157,8 +159,8 @@ at month, quarter and year precision. We make no claim to have discovered date s
 - Data sizes and terms: INDPRO.csv has 1,292 monthly rows (Jan 1919 to Aug 2026, 24 KB; public domain, citation
   requested). The NBER table is 21 KB (copy allowed with attribution). Saved replies: 14,100 Gemini and 14,100 Gemma
   forecast replies plus quiz replies in `data/runs/`. Gemma 4 is Apache 2.0. Gemini output falls under Google Cloud's
-  Service Specific Terms (read Oct 16, 2026): Google claims no ownership of output, and output may not be used to
-  build a competing model. Full list: `data/raw/SOURCES.md`.
+  Service Specific Terms (read Oct 16, 2026), which set ownership and use limits for output; read them before reusing
+  the replies. Download details: `data/raw/SOURCES.md`.
 - Models: Gemma 4 E2B, E4B, 12B (Ollama; IDs in `PREREG.md` 5.1), and Gemini 3.8 Flash on Google Cloud's Gemini
   platform (Oct 12 to 13, 2026). Cost: about $8 of cloud credit in total. The main run is estimated at $7.23 from
   token counts and not checked against the Google bill (UNVERIFIED); the rest was a cost test and a connection test.
@@ -171,5 +173,5 @@ at month, quarter and year precision. We make no claim to have discovered date s
   trimmed summary) records Claude Sonnet 5.5 and Claude Opus 5.5 for the Oct 15, 2026 polish passes and Claude Opus
   5.5 for the Nov 15, 2026 draft fixes; the Claude model used in earlier sessions is not recorded (UNVERIFIED).
   Directed and checked by Jayden Ling.
-- On Dec 20, 2026, Codex (OpenAI, gpt-6.3-astra) drafted the wording fixes, the one-page summary (`writeup/ONE-PAGE.md`), the prior-work note (`writeup/PRIOR-WORK.md`) and the headline figure; Claude Opus 5.5 applied them and made further wording fixes after a blind review by Gemini (Google).
+- On Dec 20, 2026, Codex (OpenAI, gpt-6.3-astra) drafted the wording fixes, the one-page summary (`writeup/ONE-PAGE.md`), the prior-work note (`writeup/PRIOR-WORK.md`) and the headline figure; Claude Opus 5.5 applied them and made further wording fixes after blind reviews by Gemini (Google) and Codex (OpenAI).
 - No teacher, mentor or other adult helped with this work; all help came from the AI tools named above.
