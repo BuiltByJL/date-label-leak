@@ -1,6 +1,6 @@
-# Can a calendar label steer a forecast of made-up data?
+# Can a calendar label shift a forecast of made-up data?
 
-**Yes, for Gemini 3.8 Flash.** On average, changing the month on the same numbers pulled its forecast toward what US industrial production actually did next. [Results, report.md:4-10](../results/main/report.md#L4-L10)
+**With month labels, yes for Gemini 3.8 Flash.** On average, changing the month on the same numbers pulled its forecast toward what US industrial production actually did next. [Results, report.md:4-10](../results/main/report.md#L4-L10)
 
 Consider **May 2009**. Production fell **3.4%** over the preceding three months, then rose **1.9%** over the next three. Replacing “month t” with that date raised Gemini's forecast by **0.56 noise units**. [date_shifts_gemini-3.8-flash.csv:60](../results/main/date_shifts_gemini-3.8-flash.csv#L60)
 

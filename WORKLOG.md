@@ -61,3 +61,8 @@ did, and pilot data is not study data.
   chance; neither result establishes what the models knew. The README and report were corrected on Dec 20, 2026
   (wording fixes drafted by Codex and Claude after blind reviews by Codex and Gemini; no number in `results/` changed,
   nothing re-run). The original entry is kept as written.
+- Other lines above, read with the Dec 20 text: only P1 was a yes/no test (`PREREG.md` section 2); the quarter and year
+  slopes and P2 to P5 are descriptive, and "leak" here means the adjusted date-label association, not proven recall.
+  The Oct 15 note on the 6 dropped wild replies means the January 2020 date: three carried the month label
+  "January 2020" and three the quarter label "2020 Q1". Google's terms, listed as not done on Oct 15, were read on
+  Oct 16, 2026 (summary in the README's data table). The Dec 20 changes came after the Oct 15 approval above.

@@ -86,7 +86,7 @@ Re-running the models needs Ollama with the exact model IDs in `PREREG.md` 5.1, 
 |---|---|---|---|
 | FRED INDPRO (`data/raw/INDPRO.csv`) | https://fred.stlouisfed.org/series/INDPRO | 1,292 monthly rows (Jan 1919 to Aug 2026), 24 KB; pulled Oct 12, 2026 | Public Domain: Citation Requested |
 | NBER cycle dates (`data/raw/NBER_business_cycle_dates.xlsx`) | https://www.nber.org/research/data/us-business-cycle-expansions-and-contractions | 21 KB; pulled Oct 12, 2026 | Copy allowed with attribution ("Source: NBER") |
-| Model replies (`data/runs/`) | this repo | 14,100 Gemini and 14,100 Gemma forecast replies, plus quiz replies | Gemma 4: Apache 2.0. Gemini output: Google Cloud Service Specific Terms (read Oct 16, 2026) set ownership and use limits; read them before reuse |
+| Model replies (`data/runs/`) | this repo | 14,100 Gemini and 14,100 Gemma forecast replies, plus quiz replies | Gemma 4: Apache 2.0. Gemini output: Google Cloud [Service Specific Terms](https://cloud.google.com/terms/service-terms) (read Oct 16, 2026) set ownership and use limits; read them before reuse |
 | Made-up series (`data/processed/series.csv`) | this repo | 50 series (first 20 used) | made by `src/make_series.py` |
 
 The MIT license covers the code and the write-up. The INDPRO and NBER data files in `data/raw/` keep their own terms (INDPRO: public domain, citation requested; NBER: free to copy with attribution to NBER), listed in `data/raw/SOURCES.md`.
