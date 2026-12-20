@@ -92,8 +92,8 @@ distinguish several months within a quarter.
 | Gemma 4 12B | +0.0039 [−0.0054, +0.0199] | 48% [42%, 53%] |
 | Gemini 3.8 Flash | +0.1135 [+0.0831, +0.2135] | 94% [87%, 99%] |
 
-Each Gemma month interval includes zero and lies below 0.03. Each quiz interval includes
-50%. Those scores leave open what the models knew. At year precision, E4B had a small
+Each Gemma month interval includes zero and lies below 0.03. Each Gemma quiz interval
+includes 50%. Those scores leave open what the models knew. At year precision, E4B had a small
 positive estimate of +0.0012 [+0.0001, +0.0043]. That comparison was descriptive.
 
 **Data quality.**

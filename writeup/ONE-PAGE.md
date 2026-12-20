@@ -23,7 +23,7 @@ Month was the only primary test. Its interval clears the study's **0.03** thresh
 
 ## What remains open
 
-Dates can cue news already known at the time. The study cannot separate that knowledge from recall of later events. The Gemma month intervals include zero, and the quiz scores are compatible with chance. [REPORT.md](REPORT.md)
+Dates can cue news already known at the time. The study cannot separate that knowledge from recall of later events. The Gemma month intervals include zero, and the Gemma quiz scores are compatible with chance. [REPORT.md](REPORT.md)
 
 Check visible dates in historical backtests. These findings say little about prompts containing financial statement numbers alone or about trading returns.
 
