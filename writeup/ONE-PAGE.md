@@ -6,7 +6,7 @@ Consider **May 2009**. Production fell **3.4%** over the preceding three months,
 
 ## Design
 
-- Models forecast the next **3 months** of **20 simulated series** across **99 dates**. The simulation ignores the calendar. [REPORT.md](REPORT.md)
+- Models forecast the next **3 months** of **20 simulated series** across **99 dates**. The simulation ignores the calendar. Each prompt called the numbers a US economic activity index. [REPORT.md](REPORT.md)
 - The study compared dated forecasts with neutral ones, adjusting for the preceding **3 months** of production growth. [PREREG.md:268-282](../PREREG.md#L268-L282)
 
 ## How far did Gemini lean?

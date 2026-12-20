@@ -131,7 +131,7 @@ def render(width=2 * W):
                 text(976, yy, number(b), 28 if name == FLASH else 25, color, True, "r", 118)
                 text(RIGHT, yy, f"[{number(lo)}, {number(hi)}]", 24, INK, primary, "r", 225)
 
-    text(LEFT, 55, "Real dates shift forecasts of invented data", 53, INK, True, limit=1184)
+    text(LEFT, 55, "Real dates shifted Gemini 3.8 Flash's forecasts of invented data", 53, INK, True, limit=1184)
     text(LEFT, 112, f"Only Gemini’s month and quarter intervals clear the {bar:.2f} threshold.",
          32, SECONDARY, limit=1184)
     panel("Gemini 3.8 Flash", (FLASH,), 191, 256, 57, 1, (0, .05, .10, .15, .20), TEAL)

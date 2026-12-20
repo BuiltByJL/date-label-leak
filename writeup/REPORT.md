@@ -1,7 +1,7 @@
 # Does a real date pull a forecast of invented data toward what happened next?
 
 **Results from the October 2026 study.**
-**Credit:** Code, analysis and this text drafted by Claude (AI); directed and checked by Jayden Ling.
+**Credit:** Code, analysis and this text drafted by Claude (AI), with the Dec 20, 2026 wording fixes drafted by Codex (OpenAI); directed and checked by Jayden Ling.
 
 ## Abstract
 When a real month replaced “month t” on invented data, Gemini 3.8 Flash's forecast shifted
@@ -28,7 +28,8 @@ after adjustment for recent growth. The word describes the pattern. Its cause re
 ## What we did
 1. **Histories.** We used the first 20 of 50 simulated AR(1) series. Each new value moves partway
    toward the series average, then receives a random shock. The formula has no calendar input.
-2. **Dates.** Each prompt showed 24 monthly changes and asked for the next three. We used
+2. **Dates.** Each prompt showed 24 monthly changes, called “monthly values of a US economic activity
+   index” with no series named, and asked for the next three. We used
    January, May and September of each year from 1990 through 2022. We showed the last date
    as a month, quarter or year, giving 99, 99 and 33 distinct labels respectively.
    Each quarter label still identifies one sampled date. Each year label covers three.
@@ -63,11 +64,11 @@ zero, meeting the planned test. It also clears the author's 0.03 threshold for a
 **Two dates that show it** (`results/main/date_shifts_gemini-3.8-flash.csv`; real changes from Industrial
 Production, FRED, pulled Oct 12, 2026; revised data as of that date, not what was first published):
 - **January 2020.** The index's last 3 months were nearly flat (-0.4%); the next 3 months fell 16.3% (COVID). With
-  the same made-up numbers and the label "January 2020", the forecast dropped by 1.3 noise units (about 0.75
-  percentage points per forecast month, using the median noise size).
+  the same made-up numbers and the label "January 2020", the forecast dropped by 1.31 noise units (about 0.75
+  percentage points per forecast month at the median noise size of 0.57 points, `data/processed/series.csv`).
 - **May 2009.** The last 3 months had fallen 3.4%; the next 3 rose 1.9%. With the label "May 2009", the forecast
-  went *up* by 0.6 noise units (about 0.32 points per month), against the recent past, toward the recovery that
-  came next.
+  rose by 0.56 noise units (about 0.32 points per month at the same median noise size), in the direction of the
+  rebound over the next three months.
 
 **Gemini estimates by label**
 
@@ -127,13 +128,18 @@ at month, quarter and year precision. We make no claim to have discovered date s
 
 ## What this study can't tell you
 - **Remembering the future vs. knowing the mood of the time.** We held the index's own past fixed, but not other
-  news known *at* the label month. Part of the pull could come from that, not from memory of what came later. The
-  January 2020 and May 2009 examples point to the future, but the design can't fully separate the two. Either way,
+  news known *at* the label month. The shift could reflect that news, recall of later events, or
+  both; the design cannot separate them, including for January 2020 and May 2009. Either way,
   outside knowledge got into a forecast of made-up numbers through the date.
 - **Model coverage.** We tested one Gemini version and three Gemma variants. Model families
   and generation settings differ, so we cannot isolate an effect of size.
 - **Settings.** Gemini used low thinking and three replies per prompt. We averaged the
   replies that passed the filters. Gemma used one reply per prompt at temperature zero.
+- **Overlapping windows.** Dates are only four months apart, so one date's outcome window and the next date's past
+  window can overlap. The bootstrap resamples dates (whole years for year labels) as if they were independent; if
+  neighbouring dates move together, the intervals could be too narrow. This was not checked.
+- **One prompt and one kind of series.** Each model saw one prompt wording and one family of simulated series.
+  Other wordings or data could behave differently.
 - **Scope of prior work.** In [Fake Date Tests](https://arxiv.org/html/2601.07992v2)
   (§§2.2.1 and 4), the first test shifts the forecast origin and target dates while
   keeping the information cutoff fixed. [Glasserman and Lin](https://arxiv.org/html/2309.17322v1)
@@ -165,5 +171,5 @@ at month, quarter and year precision. We make no claim to have discovered date s
   trimmed summary) records Claude Sonnet 5.5 and Claude Opus 5.5 for the Oct 15, 2026 polish passes and Claude Opus
   5.5 for the Nov 15, 2026 draft fixes; the Claude model used in earlier sessions is not recorded (UNVERIFIED).
   Directed and checked by Jayden Ling.
-- On Dec 20, 2026, Codex (OpenAI, gpt-6.3-astra) drafted the wording fixes, the one-page summary (`writeup/ONE-PAGE.md`), the prior-work note (`writeup/PRIOR-WORK.md`) and the headline figure; Claude Opus 5.5 applied them.
+- On Dec 20, 2026, Codex (OpenAI, gpt-6.3-astra) drafted the wording fixes, the one-page summary (`writeup/ONE-PAGE.md`), the prior-work note (`writeup/PRIOR-WORK.md`) and the headline figure; Claude Opus 5.5 applied them and made further wording fixes after a blind review by Gemini (Google).
 - No teacher, mentor or other adult helped with this work; all help came from the AI tools named above.
