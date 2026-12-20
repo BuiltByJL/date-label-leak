@@ -1,90 +1,75 @@
 # Date Label Leak
 
-**Does a date label alone let an AI "remember" what happened next?**
+**Does a real date pull a forecast of invented data toward what happened next?**
 
 ## Abstract
-**Objective.** Test whether a real month label alone ("January 2020") pulls an AI model's forecast toward what the US
-economy actually did next, even when the numbers it sees are made up.
-**Data and method.** 20 made-up AR(1) monthly series, each shown with 99 real month labels (every 4th month, Jan 1990
-to Sep 2022) at three precision levels (month, quarter, year) and with a neutral label. Four models: Gemini 3.8 Flash
-(`gemini-3.8-flash`, Google Cloud, queried Oct 12-13, 2026) and Gemma 4 E2B, E4B and 12B (Ollama, run locally). The
-leak is the slope of the forecast shift against the real 3-month change in US Industrial Production (FRED INDPRO),
-holding the past 3 months fixed, with a 10,000-draw bootstrap. The test and its pass bar (0.03) were pre-registered.
-**Findings.** Gemini 3.8 Flash leaks: slope +0.11 [95% range +0.08, +0.21], about a sixth of a full leak, and it
-survived all three planned checks. Quarter labels still leak (+0.08 [+0.05, +0.18]); year labels shrink it about
-tenfold (+0.01 [-0.00, +0.06], can't tell). The Gemma models show no leak but also don't know the history (quiz near
-chance). In real units, the January 2020 label alone moved Gemini's forecast down by about 0.75 percentage points per
-forecast month.
-**What's new.** Earlier tests kept real economic numbers, so the date and familiar numbers were tangled; here the
-numbers are made up, so only the date can carry the leak, and the leak is measured at three date precisions.
-**Practical use.** Anyone back-testing an AI forecaster on past data should not assume hiding names is enough: a
-month or quarter label can leak; test with year labels or with periods after the model's training cutoff.
+When a real month replaced “month t” on invented data, Gemini 3.8 Flash's forecast shifted
+toward what US industrial production did over the next three months. The slope was **+0.1135**
+noise units per percentage point of production growth **[95% bootstrap interval +0.0831, +0.2135]**.
+The date may have cued news known at the time. The shift alone cannot establish recall of later events.
 
-Researchers who test AI forecasters on past data sometimes hide company names. One example is Glasserman and Lin
-(arXiv 2309.17322), who anonymized company names in headlines. Such tests may still keep the dates, and how often
-they do is UNVERIFIED.
+The study compared forecasts of 20 simulated monthly series across 99 dates and adjusted for
+the previous three months of production growth. Only Gemini with month labels was the primary test.
 
-## The question
-This project shows an AI the same made-up numbers with different real month labels ("May 2009", "January 2020") and
-checks whether its forecast leans toward what the US economy actually did next. The numbers carry no real history and
-only the date label changes, so any shift comes from what the model associates with that date.
+The three Gemma 4 month estimates were near zero. Their history quiz scores were compatible with
+chance. Neither result establishes what the models knew.
 
-**Status: results final; not peer-reviewed.**
+**Status: results final; not peer-reviewed.** [Study plan](PREREG.md) · [Saved results](results/main/report.md)
 
-## Results (pre-registered test)
-The "shift" is the forecast with a real date label minus the forecast with the neutral label "month t". A "noise
-unit" is the size of a series' typical random monthly wobble.
-- **Gemini 3.8 Flash leaks.** Its shift follows what US Industrial Production really did over the next 3 months:
-  slope +0.11 [95% range +0.08, +0.21] noise units per percentage point, holding the past 3 months fixed. That is
-  above the pre-registered "worth caring about" bar of 0.03, and it survived all three planned checks (dropping the COVID dates, a rank-based version, and shuffling
-  which outcome goes with which date).
-- **Quarter labels still leak** (+0.08 [+0.05, +0.18]). Year-only labels shrink the slope about tenfold, but the
-  study can't rule out a leak worth caring about there (+0.01 [-0.00, +0.06]).
-- **The three small Gemma 4 models (E2B, E4B, 12B) don't leak, but they also don't know the history** (their quiz
-  scores are near chance), so their result says little.
+## Reading the results
 
-- **In real units** (Claude's arithmetic on `results/main/date_shifts_gemini-3.8-flash.csv`, converting with the
-  median noise size of the 20 series, 0.57 percentage points of monthly change; an approximation, since each series
-  has its own noise size): with the "January 2020" label, Gemini's forecast fell about 0.75 percentage points per
-  forecast month (1.31 noise units); with "May 2009" it rose about 0.32 points (0.56 noise units). Across all 99
-  month labels, the date alone moved the forecast by about 0.13 points per month on average (0.22 noise units),
-  about a fifth of one month's random wobble.
+The shift is the forecast with a real label minus the forecast with the corresponding neutral
+label. A noise unit is the standard deviation of a series' monthly random shock. Slopes measure
+the shift in these units per percentage point of subsequent three-month production growth.
+
+- **Gemini month.** The 95% interval lies above zero, meeting the planned test. It also lies
+  above 0.03, my threshold for a meaningful effect. Removing the two COVID dates
+  gave +0.1812 [+0.1168, +0.2372]. The rank and shuffle checks also supported the result.
+- **Other Gemini labels.** Quarter gave +0.0791 [+0.0486, +0.1786]. Year gave +0.0107
+  [−0.0021, +0.0617]. The year interval includes zero and 0.03. These are descriptive estimates.
+- **Gemma 4.** All three month intervals include zero and lie below 0.03. Balanced quiz scores
+  ranged from 48% to 55%. Each quiz interval includes 50%. E4B's descriptive year estimate
+  was slightly positive at +0.0012 [+0.0001, +0.0043], well below 0.03.
+
+For example, production had fallen 3.4% in the three months to May 2009. It rose 1.9% over the
+next three. Compared with “month t,” the label “May 2009” raised Gemini's average forecast by
+[0.56 noise units](results/main/date_shifts_gemini-3.8-flash.csv#L60).
 
 ## What's new
-The closest work we know (abstracts read Nov 15, 2026): Fake Date Tests (Eliseev and Seleznev, arXiv 2601.07992)
-moves the dates on real macro forecasting prompts and finds lookahead bias in every model tested; HindsightBench (Jia,
-arXiv 2607.18867) runs a date-only arm on a real, vintage-correct macro panel across 15 models; The Memorization
-Problem (Lopez-Lira, Tang and Zhu, arXiv 2504.14765) shows models recall exact economic values and rebuild masked
-dates. **What this study adds:** the numbers are made up, so the correct forecast comes from a formula and only the
-date label can carry outside knowledge; and the leak is measured as a slope at three date precisions (month,
-quarter, year). Details of these papers beyond their abstracts are UNVERIFIED.
+[Jia's HindsightBench](https://arxiv.org/html/2607.18867v2) already showed that responses can follow
+an incorrect date on a real macroeconomic snapshot. [Eliseev and Seleznev](https://arxiv.org/html/2601.07992v2)
+also found that changing dates shifted forecast distributions with real economic data.
+
+Here the numbers are simulated. The same history can take any calendar label without changing the
+forecast implied by its formula. We measure how the shift tracks subsequent industrial production
+at month, quarter and year precision. We make no claim to have discovered date sensitivity.
 
 ## Who this is for
-Research groups that back-test AI forecasters on historical economic or financial data. The decision it informs:
-whether hiding names is enough, or whether dates must be blurred to the year or the test moved after the model's
-training cutoff. To reuse it you need your model's API or local weights, the scripts in `src/`, and about 4,800
-prompts per model (3 replies each for a model that can't run at temperature 0; about $8 of cloud credit for Gemini
-3.8 Flash here). Run it once per model version before trusting a back-test.
+If your backtest displays a date, check how your model responds to changing that label.
+This study cannot tell whether a year label is safe. It also says little about prompts that
+contain only financial statement numbers, with no date or company name.
 
-Full plain-English write-up: [`writeup/REPORT.md`](writeup/REPORT.md). Numbers: `results/main/`.
+The study used 4,700 forecast prompts and 99 quiz questions per model.
+[Full report](writeup/REPORT.md) · [One-page summary](writeup/ONE-PAGE.md) · [Closest earlier work](writeup/PRIOR-WORK.md) · [Figure](writeup/fig_headline.png) · [Estimates and intervals](results/main/report.md)
 
 ## What I did
 I chose the question and the design below. The code does the following.
 
 1. `src/make_series.py` makes 50 AR(1) series (each month pulled partway back to its average, plus random luck); the
    study uses the first 20. The right forecast comes from a formula, so it can't depend on a date.
-2. `src/build_prompts.py` builds the prompts: 99 real month labels (every 4th month, Jan 1990 to Sep 2022) at three
-   blur levels (month, quarter, year), plus neutral labels, plus a 99-question history quiz.
+2. `src/build_prompts.py` uses 99 months, 99 quarter labels and 33 distinct years.
+   It adds “month t,” “quarter t,” “year t,” a version without a date and a history quiz.
 3. `src/run_models.py` (Gemma via Ollama, temperature 0, thinking off) and `src/run_gemini.py` (Gemini, 3 replies per
    prompt) save every reply as JSON lines in `data/runs/`.
-4. `src/analyze.py` runs the analysis exactly as `PREREG.md` section 6 says: shifts, the slope with a 10,000-draw
-   bootstrap over dates, the checks, the blur and quiz results. It was tested first on fake replies with a planted
-   leak (`tests/`).
+4. `src/analyze.py` estimates the slopes and 95% intervals with 10,000 bootstrap draws.
+   It resamples dates for month and quarter labels, and whole years for year labels.
 
-I locked the plan and the one yes/no test in `PREREG.md`, and it was committed before any study run. Changes after
-that are logged in its section 8.
+[The plan](PREREG.md) defines the primary test in section 6.3 and logs changes in section 8.
 
 ## Reproduce
+
+To analyze saved replies, use a Git clone with the analysis files committed and unchanged.
+The script checks their Git status and the input file fingerprints before reading study replies.
 ```
 python3 -m pytest tests/                 # tests on fake replies, no model needed
 python3 src/analyze.py --study-data --out-dir results/main   # re-runs the analysis on the saved replies
@@ -119,6 +104,7 @@ Gemma 4 E2B, E4B and 12B (Ollama IDs 45d11505b91d, eb2177adf764, c7597fc90b86; n
 My project log (kept privately; the public `WORKLOG.md` is a trimmed summary) records Claude Sonnet 5.5 and Claude
 Opus 5.5 for the Oct 15, 2026 polish passes and Claude Opus 5.5 for the Nov 15, 2026 draft fixes; the Claude model used
 in earlier sessions is not recorded (UNVERIFIED).
+On Dec 20, 2026, Codex (OpenAI, gpt-6.3-astra) drafted the wording fixes, the one-page summary (`writeup/ONE-PAGE.md`), the prior-work note (`writeup/PRIOR-WORK.md`) and the headline figure; Claude Opus 5.5 applied them.
 
 No teacher, mentor or other adult helped with this work; all help came from the AI tools named above.
 
