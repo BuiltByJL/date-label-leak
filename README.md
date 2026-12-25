@@ -111,4 +111,4 @@ No teacher, mentor or other adult helped with this work; all help came from the 
 
 ## Related papers
 
-More pre-registered studies by Jayden Ling are on Zenodo: [all papers](https://zenodo.org/search?q=creators.name%3A%22Ling%2C%20Jayden%22). Flagship: *When do operations-research models beat simple baselines on public data? 38 pre-specified tests*, [doi:10.5281/zenodo.24280952](https://doi.org/10.5281/zenodo.24280952). This repo has no Zenodo record of its own yet. Public sibling repos: [number-guard](https://github.com/BuiltByJL/number-guard), [february-cliff](https://github.com/BuiltByJL/february-cliff).
+More pre-registered studies by Jayden Ling are on Zenodo: [all papers](https://zenodo.org/search?q=creators.name%3A%22Ling%2C%20Jayden%22). Flagship: *When do operations-research models beat simple baselines on public data? 38 pre-specified tests*, [doi:10.5281/zenodo.24280951](https://doi.org/10.5281/zenodo.24280951). This repo has no Zenodo record of its own yet. Public sibling repos: [number-guard](https://github.com/BuiltByJL/number-guard), [february-cliff](https://github.com/BuiltByJL/february-cliff).
